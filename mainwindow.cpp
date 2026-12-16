@@ -279,7 +279,11 @@ void MainWindow::auth_ok() {
 
 void MainWindow::update_random_registers()
 {
-    if (!this->ui->cb_random->isChecked() || !m_registersView) return;
+    if (!m_registersView) return;
+    if (!this->ui->cb_random->isChecked()) {
+        m_registersView->resetRandomizationBase();
+        return;
+    }
     m_registersView->applyRandomization(this->ui->dsb_sko->value());
 }
 
